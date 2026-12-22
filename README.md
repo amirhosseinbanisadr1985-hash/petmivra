@@ -10,11 +10,13 @@
 - Foro con usuarios: **no**. Las conversaciones se muestran como ejemplos.
 - Comparador de precios de tiendas y enlaces de afiliación: **no**, pendientes de acuerdos y datos autorizados.
 - Registro, base de datos, analíticas, cookies de terceros: **no**.
+- Herramientas interactivas locales: **sí** (no recogen datos ni realizan diagnóstico).
 - Aviso legal y privacidad completos: **no**, completar antes del lanzamiento comercial.
 - Disponibilidad de la marca y del dominio: **no verificada**.
 
 ## Archivos
 - `index.html`: página principal.
+- `herramientas.html`: calculadora de nutrientes en materia seca, coste mensual de arena y lista orientativa de viaje; funciona sin servidor.
 - `styles.css`: diseño responsive.
 - `app.js`: menú, filtros, calculadora, guías y demo de FAQ.
 - `legal.html`: aclaración legal provisional (noindex).
