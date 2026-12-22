@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Herramientas gratuitas Petmivra: comparar alimentos por materia seca, calcular el coste del arenero y preparar viajes con perros y gatos.">
+<title>Herramientas gratuitas para perros y gatos | Petmivra</title>
+<link rel="icon" href="assets/paw.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<style>
+.tool-hero{background:#e8f4e9;padding:64px 0 46px}.tool-hero h1{font-size:clamp(2rem,4vw,3.8rem);margin:14px 0}.tool-hero p{max-width:680px;color:#51685b}.tool-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.tool-links a{border:1px solid #c1d9cb;border-radius:20px;padding:8px 15px;background:white;font-size:13px;font-weight:700}.tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:38px;margin-bottom:65px}.tool-card{border:1px solid #deebe2;border-radius:22px;padding:28px;background:#fff;box-shadow:0 6px 24px #1a593b0a}.tool-card.wide{grid-column:span 2}.tool-card h2{font-size:26px;margin:6px 0 10px}.tool-card p{color:#5d7169;font-size:14px}.tool-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tool-fields label{font-size:13px;font-weight:700;color:#33594b}.tool-fields input,.tool-fields select{width:100%;margin-top:5px;border:1px solid #c9d9cf;border-radius:11px;background:white;padding:11px;color:#254639}.tool-fields input:focus,.tool-fields select:focus{outline:2px solid #358a68}.tool-btn{border:0;background:#1e735d;color:white;border-radius:11px;font-weight:800;padding:12px 17px;margin-top:16px}.tool-result{background:#f0f8ef;border-radius:15px;margin-top:18px;padding:17px;color:#285d49}.tool-result strong{font-size:21px}.tool-result small{display:block;color:#567268;margin-top:5px}.tool-result[hidden]{display:none}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}.comparison>div{background:white;border:1px solid #d5e5d7;border-radius:10px;padding:12px}.comparison strong{display:block}.checklist{display:grid;gap:12px;padding:16px;background:#f7fbf7;border-radius:13px;margin-top:16px}.checklist label{display:flex;gap:10px;align-items:flex-start;font-size:14px}.checklist input{margin-top:5px}.warning{background:#fff5e8;border-left:3px solid #c48b37;padding:13px 15px;margin-top:16px;border-radius:5px;font-size:13px}.source-list{font-size:12px;padding-left:17px}.source-list a{text-decoration:underline;color:#176e57}.tool-note{font-size:12px!important}.foot-mini{border-top:1px solid #dfebe1;padding:25px 0;color:#6b8273;font-size:13px}@media(max-width:720px){.tool-grid{grid-template-columns:1fr}.tool-card.wide{grid-column:span 1}.tool-fields{grid-template-columns:1fr}.comparison{grid-template-columns:1fr}.tool-hero{padding:42px 0}}
+</style>
+</head>
+<body>
+<div class="announcement">🐾 Petmivra · Herramientas educativas gratuitas · Sin registro</div>
+<header class="topbar"><div class="container nav"><a class="brand" href="index.html"><span class="brandmark">✳</span> petmivra<span class="brand-dot">.</span></a><a href="index.html" class="nav-cta">← Volver a la página principal</a></div></header>
+<main>
+<section class="tool-hero"><div class="container"><span class="section-label">PETMIVRA LAB · VERSIÓN BETA</span><h1>Decisiones más claras para <em>tu mascota.</em></h1><p>Tres herramientas prácticas que funcionan en tu navegador. No necesitas crear una cuenta. Los cálculos son orientativos y no sustituyen recomendaciones veterinarias.</p><div class="tool-links"><a href="#alimentos">🥣 Comparar alimentos</a><a href="#arena">🐈 Coste de arena</a><a href="#viaje">✈️ Lista para viajar</a></div></div></section>
+<div class="container tool-grid">
+<section class="tool-card wide" id="alimentos"><span class="section-label">NUTRICIÓN · PERROS Y GATOS</span><h2>Comparar nutrientes en materia seca</h2><p>El porcentaje que aparece en el envase incluye el agua. Convertir proteína o grasa a materia seca ayuda a comparar productos secos y húmedos de forma más justa. Esta calculadora <strong>no</strong> determina cuál es mejor ni si cubre las necesidades de tu animal.</p>
+<form id="foodForm" novalidate><div class="tool-fields">
+<label>Alimento A — nombre (opcional)<input id="foodA" maxlength="70" placeholder="Pienso seco A"></label>
+<label>Alimento B — nombre (opcional)<input id="foodB" maxlength="70" placeholder="Comida húmeda B"></label>
+<label>A — humedad (%)<input type="number" id="moistA" min="0" max="99.9" step="0.1" value="10" required></label>
+<label>B — humedad (%)<input type="number" id="moistB" min="0" max="99.9" step="0.1" value="80" required></label>
+<label>A — proteína analítica (%)<input type="number" id="proteinA" min="0" max="100" step="0.1" value="32" required></label>
+<label>B — proteína analítica (%)<input type="number" id="proteinB" min="0" max="100" step="0.1" value="10" required></label>
+<label>A — grasa analítica (%)<input type="number" id="fatA" min="0" max="100" step="0.1" value="15" required></label>
+<label>B — grasa analítica (%)<input type="number" id="fatB" min="0" max="100" step="0.1" value="5" required></label>
+</div><button class="tool-btn" type="submit">Comparar en materia seca</button></form>
+<div class="tool-result" id="foodResult" role="status" aria-live="polite" hidden></div>
+<div class="warning"><strong>Importante:</strong> compara alimentos apropiados para la misma especie y etapa vital. Comprueba también si son completos, el contenido energético, las indicaciones del fabricante y las necesidades particulares de tu mascota.</div>
+<p class="tool-note">Fórmula: nutriente en materia seca (%) = nutriente declarado (%) ÷ (100 − humedad %) × 100.</p>
+<p class="tool-note">Fuente para ampliar criterios nutricionales: <a href="https://wsava.org/global-guidelines/global-nutrition-guidelines/" target="_blank" rel="noopener noreferrer">WSAVA</a> y <a href="https://europeanpetfood.org/self-regulation/nutritional-guidelines/" target="_blank" rel="noopener noreferrer">FEDIAF</a>.</p>
+</section>
+<section class="tool-card" id="arena"><span class="section-label">HIGIENE · GATOS</span><h2>Coste mensual de arena</h2><p>Compara productos según el precio y consumo real de tu hogar. No presupone que una arena sea mejor que otra.</p>
+<form id="litterForm"><div class="tool-fields">
+<label>Precio del paquete (€)<input id="litterPrice" type="number" min="0" step="0.01" value="13.50" required></label>
+<label>Contenido del paquete (kg)<input id="litterKg" type="number" min="0.01" step="0.01" value="10" required></label>
+<label>Consumo total estimado (kg/mes)<input id="litterUsed" type="number" min="0.01" step="0.1" value="8" required></label>
+<label>Gatos en casa<input id="catCount" type="number" min="1" max="30" step="1" value="1" required></label>
+</div><button class="tool-btn" type="submit">Calcular gasto mensual</button></form>
+<div class="tool-result" id="litterResult" role="status" aria-live="polite" hidden></div>
+<p class="tool-note">El consumo se refiere al total de todos tus gatos. El rendimiento real varía según el producto, los hábitos y la limpieza del arenero.</p>
+</section>
+<section class="tool-card" id="viaje"><span class="section-label">VIAJES · LISTA ORIENTATIVA</span><h2>Preparar un viaje con tu mascota</h2><p>Selecciona el tipo de viaje para ver una lista de comprobaciones. Es una guía general, no una validación de requisitos legales.</p>
+<div class="tool-fields"><label>Tu mascota<select id="petType"><option value="cat">Gato</option><option value="dog">Perro</option></select></label><label>Ruta<select id="travelType"><option value="eu">España → otro país de la UE</option><option value="entry">País tercero → España</option><option value="domestic">Dentro de España</option></select></label></div>
+<div id="travelList" class="checklist" aria-live="polite"></div><button class="tool-btn" type="button" id="resetTravel">Reiniciar lista</button>
+<div class="warning">Para viajar, consulta siempre fuentes oficiales y transportistas. Existen diferencias según país, edad, origen, tránsito, finalidad y fecha. No reserves basándote únicamente en esta lista.</div>
+<p class="tool-note">Fuentes: <a href="https://europa.eu/youreurope/citizens/travel/carry/animal-plant/index_es.htm" target="_blank" rel="noopener noreferrer">Your Europe</a> y <a href="https://www.mapa.gob.es/" target="_blank" rel="noopener noreferrer">MAPA España</a>.</p>
+</section>
+</div>
+</main>
+<footer class="foot-mini"><div class="container">© <span id="year"></span> Petmivra · Proyecto educativo en desarrollo · <a href="legal.html">Información legal provisional</a> · <a href="index.html">Inicio</a></div></footer>
+<script>
+'use strict';
+document.getElementById('year').textContent = String(new Date().getFullYear());
+const euro = n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+const percent = n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(n)+' %';
+function num(id){return Number(document.getElementById(id).value)}
+document.getElementById('foodForm').addEventListener('submit',event=>{
+event.preventDefault();const out=document.getElementById('foodResult');
+const v=['moistA','moistB','proteinA','proteinB','fatA','fatB'].map(num);
+const [mA,mB,pA,pB,fA,fB]=v;
+if(v.some(x=>!Number.isFinite(x)||x<0)||mA>=100||mB>=100||pA>100-mA||pB>100-mB||fA>100-mA||fB>100-mB){out.textContent='Revisa los porcentajes: deben ser positivos, la humedad inferior al 100 % y cada nutriente no puede superar la materia seca total.';out.hidden=false;return}
+const a=document.getElementById('foodA').value.trim()||'Alimento A', b=document.getElementById('foodB').value.trim()||'Alimento B';
+out.replaceChildren();let lead=document.createElement('strong');lead.textContent='Comparación orientativa (materia seca)';out.append(lead);
+const grid=document.createElement('div');grid.className='comparison';
+for(const [name,m,p,f] of [[a,mA,pA,fA],[b,mB,pB,fB]]){let div=document.createElement('div');let title=document.createElement('strong');title.textContent=name;let line=document.createElement('span');line.textContent='Proteína: '+percent(p/(100-m)*100)+' · Grasa: '+percent(f/(100-m)*100);div.append(title,line);grid.append(div)}
+let note=document.createElement('small');note.textContent='La comparación de porcentajes no indica por sí sola cuál es más saludable; revisa energía, adecuación nutricional y necesidades individuales.';out.append(grid,note);out.hidden=false;
+});
+document.getElementById('litterForm').addEventListener('submit',event=>{
+event.preventDefault();const out=document.getElementById('litterResult');const vals=['litterPrice','litterKg','litterUsed','catCount'].map(num);
+if(vals.some(x=>!Number.isFinite(x))||vals[0]<0||vals[1]<=0||vals[2]<=0||!Number.isInteger(vals[3])||vals[3]<1||vals[3]>30){out.textContent='Introduce cantidades válidas: peso y consumo positivos, y al menos un gato.';out.hidden=false;return}
+out.replaceChildren();let title=document.createElement('strong');title.textContent=euro(vals[0]/vals[1]*vals[2])+' / mes';let note=document.createElement('small');note.textContent='Coste de arena aproximado para '+vals[3]+' gato(s); '+euro(vals[0]/vals[1])+' por kg. No incluye transporte ni accesorios.';out.append(title,note);out.hidden=false;
+});
+const checklist={
+eu:['Comprobar identificación por microchip y documentación de la mascota','Comprobar vacuna antirrábica y períodos de validez o espera aplicables','Comprobar pasaporte europeo y requisitos oficiales del destino','Consultar las condiciones del transportista y dimensiones del transportín'],
+entry:['Verificar requisitos por país de origen, tránsito y punto autorizado de entrada','Comprobar microchip, vacunación antirrábica y posibles plazos','Verificar si se exige prueba de anticuerpos antirrábicos','Confirmar certificado sanitario oficial y demás documentación aplicable','Consultar al transportista antes de reservar'],
+domestic:['Comprobar documentación e identificación aplicables','Confirmar reglas de tren, avión, autobús o alojamiento','Preparar transportín o sujeción segura y agua','Anotar contacto veterinario y necesidades de la mascota']
+};
+function renderChecklist(){let target=document.getElementById('travelList');target.replaceChildren();let kind=document.getElementById('travelType').value;let pet=document.getElementById('petType').value;let items=[...checklist[kind]];if(pet==='dog'&&kind==='eu')items.push('Comprobar tratamientos antiparasitarios adicionales exigidos para perros en algunos destinos');items.forEach((s,i)=>{let label=document.createElement('label');let cb=document.createElement('input');cb.type='checkbox';cb.setAttribute('aria-label',s);let span=document.createElement('span');span.textContent=s;label.append(cb,span);target.append(label)})}
+document.getElementById('petType').addEventListener('change',renderChecklist);document.getElementById('travelType').addEventListener('change',renderChecklist);document.getElementById('resetTravel').addEventListener('click',renderChecklist);renderChecklist();
+</script>
+</body></html>
