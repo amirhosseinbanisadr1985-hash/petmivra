@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Moderación | Petmivra</title>
+  <link rel="icon" href="assets/paw.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .moderation-page{max-width:1080px;padding-top:55px;padding-bottom:90px}
+    .moderation-page h1{font-size:clamp(2rem,4vw,3rem);margin:14px 0}
+    .mod-intro{max-width:690px;color:#597367;font-size:15px}
+    .mod-status{border-radius:14px;background:#eff7ef;padding:16px;margin:20px 0}
+    .mod-status.error{background:#fff0e8;color:#8a4224}
+    .mod-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:26px 0}
+    .mod-toolbar button,.mod-buttons button{border:1px solid #b8d5c2;border-radius:10px;padding:10px 15px;background:#fff;color:#245a47;font:inherit;font-weight:750;cursor:pointer}
+    .mod-buttons button.approve{background:#1e735d;color:#fff;border-color:#1e735d}
+    .mod-buttons button.reject{color:#8f412d;border-color:#e4baad}
+    button:disabled{opacity:.5;cursor:default}
+    .mod-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .mod-section{border:1px solid #e0ece3;border-radius:21px;padding:22px}
+    .mod-section h2{font-size:23px}
+    .mod-item{border-top:1px solid #e7eee9;padding:18px 0}
+    .mod-item h3{margin:8px 0;font-size:18px}
+    .mod-item p{margin:8px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.75;color:#466455}
+    .mod-meta{font-size:12px;color:#648174}
+    .mod-buttons{display:flex;flex-wrap:wrap;gap:10px}
+    .mod-empty{color:#70867b;font-size:14px}
+    .mod-note{background:#fff5e7;padding:15px;border-radius:12px;font-size:13px;margin:25px 0}
+    [hidden]{display:none!important}
+    @media(max-width:750px){.mod-grid{grid-template-columns:1fr}.moderation-page{padding-top:35px}}
+  </style>
+</head>
+<body>
+  <div class="announcement">🐾 Petmivra · Acceso de moderadores</div>
+  <header class="topbar"><div class="container nav">
+    <a class="brand" href="index.html"><span class="brandmark">✳</span> petmivra<span class="brand-dot">.</span></a>
+    <a class="nav-cta" href="comunidad.html">← Comunidad</a>
+  </div></header>
+  <main class="container moderation-page">
+    <span class="section-label">ADMINISTRACIÓN · COMUNIDAD</span>
+    <h1>Revisar las conversaciones</h1>
+    <p class="mod-intro">Las preguntas y respuestas nuevas deben aprobarse antes de publicarse. Esta página exige una sesión activa y autorización de moderador verificada en la base de datos.</p>
+    <div id="moderatorStatus" class="mod-status" role="status" aria-live="polite">Comprobando permisos…</div>
+    <div id="moderatorApp" hidden>
+      <div class="mod-toolbar"><span id="queueTotals" class="mod-meta"></span><button id="refreshQueue" type="button">Actualizar pendientes</button></div>
+      <div class="mod-grid">
+        <section class="mod-section">
+          <h2>Preguntas pendientes</h2>
+          <div id="pendingThreads" aria-live="polite"></div>
+        </section>
+        <section class="mod-section">
+          <h2>Respuestas pendientes</h2>
+          <div id="pendingReplies" aria-live="polite"></div>
+        </section>
+      </div>
+      <div class="mod-note">Antes de aprobar: elimina información personal innecesaria desde el panel seguro de Supabase, comprueba los riesgos de salud animal y rechaza spam, solicitudes peligrosas o datos sensibles. Este MVP aún no incorpora edición ni reportes de abuso.</div>
+    </div>
+  </main>
+  <script type="module" src="moderacion.js"></script>
+</body>
+</html>
