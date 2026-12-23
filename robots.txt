@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /moderacion.html
+Sitemap: https://petmivra3.pages.dev/sitemap.xml
