@@ -40,13 +40,21 @@ $('#newThread').addEventListener('submit',async e=>{
  $('#threadSubmit').disabled=false;
 });
 function text(tag,value,className){const el=document.createElement(tag);el.textContent=value;if(className)el.className=className;return el}
+let lastThreadsRequest = 0;
 async function loadThreads(){
  if(!client)return;
+ const requestId = ++lastThreadsRequest;
  const {data,error}=await client.from('pet_threads').select('id,title,body,category,status,created_at,author_id').order('created_at',{ascending:false}).limit(30);
+ if(requestId !== lastThreadsRequest)return;
  if(error){msg('No se pudieron cargar las conversaciones.');return}
- const holder=$('#threads');holder.replaceChildren();
- if(!data?.length){holder.append(text('p','Todavía no hay conversaciones públicas.','forum-muted'));return}
+ const holder=$('#threads');
+ const fragment=document.createDocumentFragment();
+ if(!data?.length){fragment.append(text('p','Todavía no hay conversaciones públicas.','forum-muted'));holder.replaceChildren(fragment);return}
+ const seenThreadIds=new Set();
  for(const thread of data){
+  if(requestId !== lastThreadsRequest)return;
+  if(seenThreadIds.has(thread.id))continue;
+  seenThreadIds.add(thread.id);
   const card=text('article','','forum-thread');
   const label=text('span',thread.category+' · '+new Date(thread.created_at).toLocaleDateString('es-ES')+(thread.status==='pending'?' · Pendiente de revisión':''),'forum-chip');
   const title=text('h3',thread.title);const body=text('p',thread.body);
@@ -57,6 +65,7 @@ async function loadThreads(){
    for(const reply of items||[]){const node=text('div',reply.body+(reply.status==='pending'?' · [Pendiente de revisión]':''),'forum-reply');replies.append(node)}
    if(user){const form=document.createElement('form');const ta=document.createElement('textarea');ta.className='forum-input';ta.rows=2;ta.minLength=5;ta.maxLength=2000;ta.required=true;ta.placeholder='Escribe una respuesta respetuosa (pendiente de moderación)...';const btn=text('button','Responder','forum-action');btn.type='submit';form.append(ta,btn);form.addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const body=ta.value.trim();if(body.length<5||body.length>2000)return;btn.disabled=true;const {error}=await client.from('pet_replies').insert({thread_id:thread.id,author_id:user.id,body});msg(error?'No se pudo enviar la respuesta.':'Respuesta enviada para revisión.');if(!error)ta.value='';btn.disabled=false;});card.append(form)}
   }
-  holder.append(card);
+  fragment.append(card);
  }
+ if(requestId === lastThreadsRequest)holder.replaceChildren(fragment);
 }
