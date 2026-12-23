@@ -25,8 +25,10 @@ as $$
     where m.user_id = (select auth.uid())
   );
 $$;
-revoke all on function public.pet_is_moderator() from public, anon;
-grant execute on function public.pet_is_moderator() to authenticated;
+revoke all on function public.pet_is_moderator() from public;
+-- Anonymous users must be allowed to evaluate the public-read RLS predicate;
+-- for auth.uid() = NULL this read-only function returns FALSE.
+grant execute on function public.pet_is_moderator() to anon, authenticated;
 
 -- Only status can be updated via the public API; authors and bodies are immutable.
 revoke update on public.pet_threads, public.pet_replies from anon, authenticated;
