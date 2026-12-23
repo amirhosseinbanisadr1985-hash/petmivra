@@ -65,5 +65,17 @@ function renderProducts(){
  grid.replaceChildren(fragment);
  counter.textContent=visible.length+' de '+PRODUCTS.length+' categorías de compra';
 }
+const disclosure=$('#affiliateDisclosure');
+const amazonActive=PRODUCTS.some(p=>officialAffiliateLink('amazon',p.id));
+const ebayActive=PRODUCTS.some(p=>officialAffiliateLink('ebay',p.id));
+if(amazonActive||ebayActive){
+  disclosure.replaceChildren();
+  const strong=document.createElement('strong'); strong.textContent='Aviso publicitario: ';disclosure.append(strong);
+  const statement=document.createElement('span');
+  statement.textContent=amazonActive
+    ? 'En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables. '
+    : '';
+  disclosure.append(statement,document.createTextNode('Algunos enlaces identificados son de afiliación: podríamos recibir una comisión por compras elegibles. La compra se realiza en la tienda externa.'));
+}
 $('#storeSearch').addEventListener('input',e=>{search=e.target.value.trim().toLocaleLowerCase('es-ES').slice(0,100);renderProducts()});
 renderFilters();renderProducts();
