@@ -1,4 +1,5 @@
 import {PRODUCTS,CATEGORIES} from './catalogo.js';
+import {AFFILIATE_LINKS} from './affiliate-links.js';
 const $=sel=>document.querySelector(sel);
 const grid=$('#storeGrid'), filters=$('#storeFilters'), counter=$('#storeCount');
 let category='all', search='';
@@ -10,6 +11,19 @@ function marketplaceUrl(marketplace,query){
  // Search links only: direct destinations with no affiliate ID, user data or redirect service.
  const q=encodeURIComponent(query);
  return marketplace==='amazon'?'https://www.amazon.es/s?k='+q:'https://www.ebay.es/sch/i.html?_nkw='+q;
+}
+function officialAffiliateLink(market,productId) {
+ const raw=AFFILIATE_LINKS[market]?.[productId];
+ if(typeof raw!=='string'||!raw)return null;
+ try{
+  const url=new URL(raw);
+  if(url.protocol!=='https:')return null;
+  const host=url.hostname.toLowerCase();
+  // Only accept Amazon Spain official domains and eBay Spain / official EPN links.
+  if(market==='amazon' && !(host==='www.amazon.es'||host==='amazon.es'||host==='amzn.to'))return null;
+  if(market==='ebay' && !(host==='www.ebay.es'||host==='ebay.es'||host==='rover.ebay.com'))return null;
+  return raw;
+ }catch{return null}
 }
 function renderFilters(){
  filters.replaceChildren();
@@ -35,12 +49,16 @@ function renderProducts(){
   product.criteria.forEach(c=>{const li=el('li',c);ul.append(li)});
   const actions=el('div',undefined,'store-actions');
   [['amazon','Buscar en Amazon.es'],['ebay','Buscar en eBay']].forEach(([market,label])=>{
-    const a=el('a',label);a.href=marketplaceUrl(market,product.keywords[market==='amazon'?0:1]);
+    const aff=officialAffiliateLink(market,product.id);
+    const a=el('a',aff?(market==='amazon'?'Ver opción en Amazon':'Ver opción en eBay'):label);
+    a.href=aff||marketplaceUrl(market,product.keywords[market==='amazon'?0:1]);
     a.target='_blank';a.rel='noopener noreferrer nofollow sponsored';
     a.setAttribute('aria-label',label+': '+product.title+' (sitio externo)');
     actions.append(a);
+    if(aff){const disclosure=el('div','Enlace publicitario de afiliación: Petmivra puede recibir una comisión por compras elegibles.','note-mini');actions.append(disclosure)}
   });
-  const note=el('div','Búsqueda externa · sin precio verificado · no es un enlace de afiliación','note-mini');
+  const hasAffiliate=!!officialAffiliateLink('amazon',product.id)||!!officialAffiliateLink('ebay',product.id);
+  const note=el('div',hasAffiliate?'Puede haber enlaces de afiliación · consulta el aviso · sin precio verificado':'Búsquedas externas · sin precio verificado · todavía sin enlace de afiliación','note-mini');
   details.append(tag,name,subtitle,ul,actions,note);card.append(media,details);fragment.append(card);
  }
  if(!visible.length)fragment.append(el('div','No hay resultados. Prueba otra palabra o categoría.','store-empty'));
